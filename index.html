@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marvellous Innovators</title>
+<link rel="icon" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="vendor/codemirror/codemirror.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="#home"><img src="assets/logo.png" alt="Marvellous Convent School, Ghubaya crest">
+    <span><b>Marvellous Innovators</b><small>Marvellous Convent School, Ghubaya</small></span></a>
+  <nav aria-label="Tools">
+    <a href="#home">Home</a><a href="#junior">Junior Blocks</a><a href="#blocks">Block Studio</a>
+    <a href="#python">Python</a><a href="#sql">SQL Lab</a><a href="#web">Web Lab</a>
+    <a href="#canva">Canva</a><a href="#tinkercad">Tinkercad</a>
+  </nav>
+</header>
+<main>
+
+<section id="home">
+  <div class="hero"><img src="assets/logo.png" alt="">
+    <div><h1>Marvellous Innovators</h1><p>Code, design and build. Pick a tool to start.</p><p class="motto">Learn ’n’ Shine</p></div></div>
+  <div class="cards">
+    <a class="card" href="#junior"><i>🧸</i><h2>Junior Blocks</h2><p>Picture blocks for young learners.</p></a>
+    <a class="card" href="#blocks"><i>🧩</i><h2>Block Studio</h2><p>Scratch-style drag and drop coding.</p></a>
+    <a class="card" href="#python"><i>🐍</i><h2>Python Editor</h2><p>Write and run Python.</p></a>
+    <a class="card" href="#sql"><i>🗄️</i><h2>SQL Lab</h2><p>Practise MySQL-style database commands.</p></a>
+    <a class="card" href="#web"><i>🌐</i><h2>Web Lab</h2><p>HTML, CSS and JavaScript with live preview.</p></a>
+    <a class="card" href="#canva"><i>🎨</i><h2>Canva</h2><p>Posters, slides and designs.</p></a>
+    <a class="card" href="#tinkercad"><i>🧊</i><h2>Tinkercad</h2><p>3D design and circuits.</p></a>
+  </div>
+  <p class="note">Your work is saved in this browser only. On a shared computer, use <b>Save file</b> to keep a copy.
+    <button id="clearAll" class="btn small">Clear all saved work on this computer</button></p>
+</section>
+
+<section id="junior" hidden>
+  <div class="bar"><h1>Junior Blocks</h1>
+    <button class="btn go" id="jRun">▶ Start</button><button class="btn stop" id="jStop">■ Stop</button>
+    <button class="btn" id="jReset">↺ Reset</button><button class="btn" id="jClear">Clear blocks</button>
+    <label>Friend <select id="jChar"><option>🐱</option><option>🐶</option><option>🤖</option><option>🚀</option><option>🦋</option></select></label>
+    <label>Place <select id="jScene"><option value="park">Park</option><option value="sky">Sky</option><option value="night">Night</option></select></label>
+    <label>Repeat <select id="jTimes"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label></div>
+  <div id="jStage" class="park"><div id="jSprite"><span id="jBubble" hidden>Hello!</span><b>🐱</b></div></div>
+  <h3>Tap a block to add it</h3><div id="jPalette" class="tiles"></div>
+  <h3>My program <small>(tap a block to remove it)</small></h3><div id="jScript" class="tiles script"></div>
+  <p class="note">The official ScratchJr is a free app for tablets and Chromebooks, not a website.
+    <a href="https://www.scratchjr.org" target="_blank" rel="noopener">Get ScratchJr ↗</a></p>
+</section>
+
+<section id="blocks" hidden>
+  <div class="bar"><h1>Block Studio</h1>
+    <button class="btn go" id="bRun">⚑ Start</button><button class="btn stop" id="bStop">■ Stop</button>
+    <button class="btn" id="bSave">Save file</button><label class="btn">Open file<input type="file" id="bOpen" accept=".json" hidden></label>
+    <button class="btn" id="bNew">New</button>
+    <label>Sprite <select id="bChar"><option>🐱</option><option>🤖</option><option>🚀</option><option>⚽</option><option>🦋</option></select></label>
+    <a class="btn" href="https://scratch.mit.edu/projects/editor/" target="_blank" rel="noopener">Open official Scratch ↗</a></div>
+  <div class="studio"><div id="blocklyDiv"></div>
+    <div><canvas id="stage" width="480" height="360" aria-label="Stage"></canvas><p id="bInfo" class="note">x: 0, y: 0</p></div></div>
+</section>
+
+<section id="python" hidden>
+  <div class="bar"><h1>Python Editor</h1>
+    <button class="btn go" id="pRun">▶ Run</button><button class="btn stop" id="pStop" disabled>■ Stop</button>
+    <select id="pExample" aria-label="Examples"><option value="">Examples…</option></select>
+    <button class="btn" id="pSave">Save file</button><label class="btn">Open file<input type="file" id="pOpen" accept=".py,.txt" hidden></label></div>
+  <div class="split"><div><textarea id="pCode"></textarea>
+      <label class="stack">Answers for input(), one per line. Type them <b>before</b> pressing Run.<textarea id="pInput" rows="3"></textarea></label></div>
+    <div><h3>Output</h3><pre id="pOut" class="output" aria-live="polite"></pre></div></div>
+  <p class="note">Includes Python’s standard library. The turtle, tkinter, pygame and pip packages are not available here.</p>
+</section>
+
+<section id="sql" hidden>
+  <div class="bar"><h1>SQL Lab</h1>
+    <button class="btn go" id="sRun">▶ Run</button>
+    <select id="sExample" aria-label="Examples"><option value="">Examples…</option></select>
+    <button class="btn" id="sSave">Save SQL file</button><label class="btn">Open file<input type="file" id="sOpen" accept=".sql,.txt" hidden></label>
+    <button class="btn stop" id="sReset">Reset database</button></div>
+  <p class="note"><b>MySQL-style practice.</b> This runs on SQLite inside your browser; it is not a real MySQL server.</p>
+  <textarea id="sCode"></textarea>
+  <div id="sOut" aria-live="polite"></div>
+  <details><summary>Differences from real MySQL</summary><ul>
+    <li>7/2 gives 3. Write 7/2.0 to get 3.5.</li><li>VARCHAR(20) does not limit the length.</li>
+    <li>There is one practice database. CREATE DATABASE and USE are accepted but do nothing.</li>
+    <li>Users, permissions (GRANT), stored procedures and triggers are not supported.</li>
+    <li>ALTER TABLE can add, rename and drop columns, but cannot MODIFY them.</li>
+    <li>Some MySQL functions are missing or behave differently; for example CONCAT skips NULL values.</li></ul></details>
+</section>
+
+<section id="web" hidden>
+  <div class="bar"><h1>Web Lab</h1>
+    <button class="btn go" id="wRun">▶ Run</button>
+    <div class="tabs" id="wTabs"><button data-t="html">HTML</button><button data-t="css">CSS</button><button data-t="js">JavaScript</button></div>
+    <button class="btn" id="wSave">Save as web page</button><label class="btn">Open .html<input type="file" id="wOpen" accept=".html,.htm" hidden></label>
+    <button class="btn" id="wNew">New</button></div>
+  <div class="split"><div><div data-pane="html"><textarea id="wHtml"></textarea></div><div data-pane="css"><textarea id="wCss"></textarea></div><div data-pane="js"><textarea id="wJs"></textarea></div></div>
+    <div><h3>Preview</h3><iframe id="wFrame" title="Preview" sandbox="allow-scripts allow-modals allow-forms"></iframe>
+      <h3>Console</h3><pre id="wOut" class="output small"></pre></div></div>
+</section>
+
+<section id="canva" hidden>
+  <h1>Canva</h1>
+  <div class="panel"><p>Make posters, presentations, certificates and school magazines. Canva opens in a new tab.</p>
+    <p><a class="btn go" href="https://www.canva.com" target="_blank" rel="noopener">Open Canva ↗</a></p>
+    <h3>Students</h3><ol><li>Open Canva.</li><li>Sign in with the account or class invite your teacher gave you.</li><li>Choose a design type and start.</li></ol>
+    <h3>Teachers</h3><p>Apply for the free <a href="https://www.canva.com/education/" target="_blank" rel="noopener">Canva for Education ↗</a> programme, then invite your students to a class.</p></div>
+</section>
+
+<section id="tinkercad" hidden>
+  <h1>Tinkercad</h1>
+  <div class="panel"><p>Design 3D models and build electronic circuits. Tinkercad opens in a new tab.</p>
+    <p><a class="btn go" href="https://www.tinkercad.com" target="_blank" rel="noopener">Open Tinkercad ↗</a></p>
+    <h3>Students</h3><ol><li>Open Tinkercad and click <b>Sign In</b>.</li><li>Choose the option to join a class.</li><li>Type the class code from your teacher, then your nickname.</li></ol>
+    <h3>Teachers</h3><p>Create a teacher account, make a class, add each student’s nickname and share the class code.</p></div>
+</section>
+</main>
+<footer>Developed by <b>Pulendra Yadav</b></footer>
+
+<script src="vendor/codemirror/codemirror.js"></script>
+<script src="vendor/codemirror/python.js"></script>
+<script src="vendor/codemirror/xml.js"></script>
+<script src="vendor/codemirror/javascript.js"></script>
+<script src="vendor/codemirror/css.js"></script>
+<script src="vendor/codemirror/htmlmixed.js"></script>
+<script src="vendor/codemirror/sql.js"></script>
+<script src="vendor/codemirror/closebrackets.js"></script>
+<script src="vendor/codemirror/matchbrackets.js"></script>
+<script src="vendor/sqljs/sql-wasm-browser.js"></script>
+<script src="vendor/blockly/blockly_compressed.js"></script>
+<script src="vendor/blockly/blocks_compressed.js"></script>
+<script src="vendor/blockly/javascript_compressed.js"></script>
+<script src="vendor/blockly/en.js"></script>
+<script src="js/common.js"></script>
+<script src="js/junior.js"></script>
+<script src="js/blocks.js"></script>
+<script src="js/python.js"></script>
+<script src="js/sqllab.js"></script>
+<script src="js/weblab.js"></script>
+<script src="js/router.js"></script>
+</body>
+</html>
